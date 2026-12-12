@@ -36,7 +36,9 @@ export default function useTimer(): [TimerTime, TimerData, TimerControls] {
   }, []);
 
   useEffect(() => {
-    workerRef.current = new Worker(new URL('timer-worker.ts', import.meta.url));
+    workerRef.current = new Worker(new URL('./timer-worker.ts', import.meta.url), {
+      type: 'module',
+    });
 
     workerRef.current.onmessage = (e: MessageEvent) => {
       const { timeLeft: newTimeLeft, finished } = e.data;

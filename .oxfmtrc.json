@@ -3,6 +3,7 @@
   "ignorePatterns": ["dist/**", "*.min.js"],
   "printWidth": 100,
   "singleQuote": true,
+  "trailingComma": "all",
   "sortImports": {
     "groups": [
       "type-import",
