@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "homepage": "https://laikas.vercel.app",
-  "license": "GPL-3.0",
+  "license": "GPL-2.0-only",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
