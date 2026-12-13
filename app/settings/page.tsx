@@ -1,7 +1,8 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import React from 'react';
+import { useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
 
 import SettingsSoundItem from '@/components/settings-sound-item';
 import SettingsThemeItem from '@/components/settings-theme-item';
@@ -18,6 +19,8 @@ import { themes } from '@/lib/themes';
 function Page() {
   const { theme: currentTheme, setTheme } = useTheme();
 
+  const router = useRouter();
+
   const [currentSound, setCurrentSound] = useCurrentSound();
   const [currentVolume, setCurrentVolume] = useCurrentVolume();
   const [repeats, setRepeats] = useSoundRepeats();
@@ -25,6 +28,18 @@ function Page() {
   const handleAudio = (filename: string) => {
     playAudio(filename, currentVolume);
   };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') router.push('/');
+  };
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleKeyDown]);
 
   return (
     <div>

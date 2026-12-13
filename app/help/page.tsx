@@ -1,10 +1,25 @@
 'use client';
 
-import React from 'react';
+import { useRouter } from 'next/navigation';
+import React, { useEffect } from 'react';
 
 import Kbd from '@/components/ui/kbd';
 
 function Page() {
+  const router = useRouter();
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') router.push('/');
+  };
+
+  useEffect(() => {
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handleKeyDown]);
+
   return (
     <div>
       <h1 className="text-center text-2xl">help</h1>
@@ -33,6 +48,9 @@ function Page() {
           </p>
           <p>
             <Kbd>h</Kbd> go to help
+          </p>
+          <p>
+            <Kbd>Esc</Kbd> go to home
           </p>
         </div>
       </div>
